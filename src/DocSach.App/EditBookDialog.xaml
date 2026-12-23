@@ -1,0 +1,19 @@
+<Window x:Class="DocSach.App.EditBookDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource {x:Type Window}}"
+        Title="Sửa thông tin sách" Width="460" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="22,18">
+    <Label Content="_Tên sách" Target="{Binding ElementName=TitleBox}" Padding="0,0,0,5" Foreground="{DynamicResource TextBrush}" />
+    <TextBox x:Name="TitleBox" TextChanged="OnTitleChanged" />
+    <Label Content="Tác _giả" Target="{Binding ElementName=AuthorBox}" Padding="0,0,0,5" Margin="0,14,0,0" Foreground="{DynamicResource TextBrush}" />
+    <TextBox x:Name="AuthorBox" />
+    <TextBlock x:Name="FileText" Margin="0,14,0,0" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource MutedBrush}" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+      <Button Content="Hủy" IsCancel="True" MinWidth="84" />
+      <Button x:Name="SaveButton" Content="Lưu" IsDefault="True" MinWidth="84" Margin="8,0,0,0"
+              Style="{StaticResource PrimaryButton}" Click="OnSave" />
+    </StackPanel>
+  </StackPanel>
+</Window>

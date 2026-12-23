@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DocSach.Core/DocSach.Core.csproj" />
+    <Project Path="src/DocSach.App/DocSach.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DocSach.Core.Tests/DocSach.Core.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Đọc Sách</title>
+  <link rel="stylesheet" href="/reader.css">
+</head>
+<body>
+  <header id="toolbar">
+    <button id="close" class="text" title="Về thư viện (Ctrl+W)">‹ Thư viện</button>
+    <button id="show-toc" title="Mục lục (Ctrl+T)" aria-label="Mục lục"><svg viewBox="0 0 24 24"><path d="M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11"/></svg></button>
+    <button id="show-notes" title="Dấu trang và ghi chú (Ctrl+B)" aria-label="Dấu trang và ghi chú"><svg viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5zM19 15h-5v5M8 9h8M8 13h4"/></svg></button>
+    <h1 id="title"></h1>
+    <button id="show-search" title="Tìm trong sách (Ctrl+F)" aria-label="Tìm trong sách"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg></button>
+    <button id="show-settings" title="Tùy chỉnh hiển thị" aria-label="Tùy chỉnh hiển thị"><b>Aa</b></button>
+    <button id="bookmark" title="Thêm dấu trang (Ctrl+D)" aria-label="Dấu trang" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button>
+  </header>
+
+  <main>
+    <aside id="panel" hidden>
+      <section id="toc-panel" hidden>
+        <h2>Mục lục</h2>
+        <nav id="toc" class="scroll"></nav>
+      </section>
+      <section id="search-panel" hidden>
+        <h2>Tìm trong sách</h2>
+        <form id="search-form"><input id="search-input" type="search" placeholder="Từ hoặc cụm từ" aria-label="Từ hoặc cụm từ cần tìm"></form>
+        <p id="search-status" class="muted" role="status"></p>
+        <div id="search-results" class="scroll"></div>
+      </section>
+      <section id="notes-panel" hidden>
+        <h2>Đánh dấu trong sách</h2>
+        <select id="notes-filter" aria-label="Lọc">
+          <option value="all">Tất cả</option>
+          <option value="bookmark">Dấu trang</option>
+          <option value="highlight">Đoạn tô màu</option>
+          <option value="note">Ghi chú</option>
+        </select>
+        <button id="add-note" class="text wide">+ Ghi chú tại vị trí này</button>
+        <div id="notes-list" class="scroll"></div>
+      </section>
+    </aside>
+    <div id="stage">
+      <div id="book" hidden></div>
+      <p id="message">Đang mở sách…</p>
+    </div>
+  </main>
+
+  <footer id="statusbar">
+    <button id="prev" title="Trang trước (←)" aria-label="Trang trước"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+    <span id="chapter"></span>
+    <span id="percent"></span>
+    <button id="next" title="Trang sau (→)" aria-label="Trang sau"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+  </footer>
+
+  <div id="settings" class="popup" hidden>
+    <div class="row"><span>Giao diện</span><span class="choices" data-setting="theme">
+      <button data-value="light">Sáng</button><button data-value="dark">Tối</button></span></div>
+    <div class="text-settings">
+      <div class="row"><span>Cỡ chữ</span><span class="stepper"><button id="font-smaller" aria-label="Giảm cỡ chữ">A−</button><output id="font-size"></output><button id="font-larger" aria-label="Tăng cỡ chữ">A+</button></span></div>
+      <div class="row"><label for="font-family">Phông chữ</label><select id="font-family">
+        <option value="">Theo sách</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Cambria, serif">Cambria</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="'Segoe UI', sans-serif">Segoe UI</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select></div>
+      <div class="row"><span>Giãn dòng</span><span class="choices" data-setting="lineHeight">
+        <button data-value="">Theo sách</button><button data-value="1.4">Hẹp</button><button data-value="1.7">Vừa</button><button data-value="2">Rộng</button></span></div>
+      <div class="row"><span>Lề trang</span><span class="choices" data-setting="margin">
+        <button data-value="narrow">Hẹp</button><button data-value="normal">Vừa</button><button data-value="wide">Rộng</button></span></div>
+      <div class="row"><span>Nền đọc</span><span class="choices" data-setting="background">
+        <button data-value="auto">Theo giao diện</button><button data-value="white">Trắng</button><button data-value="sepia">Ngà</button><button data-value="dark">Tối</button></span></div>
+    </div>
+    <details><summary>Phím tắt</summary>
+      <dl>
+        <dt>← →, PgUp PgDn</dt><dd>Chuyển trang</dd>
+        <dt>Ctrl+PgUp, Ctrl+PgDn</dt><dd>Chuyển chương</dd>
+        <dt>Ctrl+F</dt><dd>Tìm trong sách</dd>
+        <dt>Ctrl+T</dt><dd>Mục lục</dd>
+        <dt>Ctrl+B</dt><dd>Dấu trang và ghi chú</dd>
+        <dt>Ctrl+D</dt><dd>Thêm hoặc bỏ dấu trang</dd>
+        <dt>Ctrl++, Ctrl+−, Ctrl+0</dt><dd>Cỡ chữ</dd>
+        <dt>Ctrl+W</dt><dd>Về thư viện</dd>
+        <dt>Esc</dt><dd>Đóng bảng đang mở</dd>
+      </dl>
+    </details>
+  </div>
+
+  <div id="mark-popup" class="popup" hidden>
+    <span id="colors"></span>
+    <button id="mark-note" class="text">Ghi chú</button>
+    <button id="mark-copy" class="text">Sao chép</button>
+    <button id="mark-delete" class="text danger">Xóa</button>
+  </div>
+
+  <form id="note-editor" class="popup" hidden>
+    <label for="note-text">Ghi chú</label>
+    <blockquote id="note-quote"></blockquote>
+    <textarea id="note-text" rows="5" placeholder="Viết ghi chú…"></textarea>
+    <div class="actions"><button type="button" id="note-cancel" class="text">Hủy</button><button id="note-save" class="text primary">Lưu</button></div>
+  </form>
+
+  <div id="toast" role="status" hidden><span></span><button class="text" hidden></button></div>
+  <script type="module" src="/reader.mjs"></script>
+</body>
+</html>
