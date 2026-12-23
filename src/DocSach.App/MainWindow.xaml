@@ -9,7 +9,7 @@
     <BooleanToVisibilityConverter x:Key="Visible" />
 
     <!-- Drawn in the color of the button's text, so the icons follow the theme and the selection. -->
-    <Style x:Key="ThemeIcon" TargetType="Path">
+    <Style x:Key="ChoiceIcon" TargetType="Path">
       <Setter Property="Width" Value="18" />
       <Setter Property="Height" Value="18" />
       <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
@@ -112,22 +112,30 @@
           <TextBox x:Name="SearchBox" Grid.Column="1" Tag="Tìm theo tên hoặc tác giả" VerticalAlignment="Center"
                    AutomationProperties.Name="Tìm trong thư viện" ToolTip="Tìm trong thư viện (Ctrl+F)" TextChanged="OnSearchChanged" />
           <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-            <Border Style="{StaticResource ChoiceGroup}" ToolTip="Sắp xếp">
+            <Border Style="{StaticResource ChoiceGroup}">
               <StackPanel Orientation="Horizontal">
-                <RadioButton x:Name="SortByTitle" GroupName="Sort" Content="Tên sách" IsChecked="True" Checked="OnSortChanged" />
-                <RadioButton x:Name="SortByAuthor" GroupName="Sort" Content="Tác giả" Checked="OnSortChanged" />
+                <RadioButton x:Name="SortByTitle" GroupName="Sort" ToolTip="Sắp xếp theo tên sách" IsChecked="True"
+                             Checked="OnSortChanged" AutomationProperties.Name="Sắp xếp theo tên sách">
+                  <Path Style="{StaticResource ChoiceIcon}"
+                        Data="M9,4.6 C7.2,3.2 4.6,2.8 1.6,3 V14 C4.6,13.8 7.2,14.2 9,15.6 C10.8,14.2 13.4,13.8 16.4,14 V3 C13.4,2.8 10.8,3.2 9,4.6 Z M9,4.6 V15.6" />
+                </RadioButton>
+                <RadioButton x:Name="SortByAuthor" GroupName="Sort" ToolTip="Sắp xếp theo tác giả"
+                             Checked="OnSortChanged" AutomationProperties.Name="Sắp xếp theo tác giả">
+                  <Path Style="{StaticResource ChoiceIcon}"
+                        Data="M9,2 A3.3,3.3 0 1 1 9,8.6 A3.3,3.3 0 1 1 9,2 M2.4,16 C2.4,12.8 5.2,11.2 9,11.2 C12.8,11.2 15.6,12.8 15.6,16" />
+                </RadioButton>
               </StackPanel>
             </Border>
             <Border Style="{StaticResource ChoiceGroup}" Margin="8,0,0,0">
               <StackPanel Orientation="Horizontal">
                 <RadioButton x:Name="LightTheme" GroupName="Theme" ToolTip="Giao diện sáng" Click="OnThemeClick"
                              AutomationProperties.Name="Giao diện sáng">
-                  <Path Style="{StaticResource ThemeIcon}"
+                  <Path Style="{StaticResource ChoiceIcon}"
                         Data="M9,5.4 A3.6,3.6 0 1 1 9,12.6 A3.6,3.6 0 1 1 9,5.4 M9,1 V2.6 M9,15.4 V17 M1,9 H2.6 M15.4,9 H17 M3.35,3.35 L4.5,4.5 M13.5,13.5 L14.65,14.65 M14.65,3.35 L13.5,4.5 M4.5,13.5 L3.35,14.65" />
                 </RadioButton>
                 <RadioButton x:Name="DarkTheme" GroupName="Theme" ToolTip="Giao diện tối" Click="OnThemeClick"
                              AutomationProperties.Name="Giao diện tối">
-                  <Path Style="{StaticResource ThemeIcon}" Data="M15.8,10.9 A7,7 0 1 1 7.1,2.2 A5.6,5.6 0 0 0 15.8,10.9 Z" />
+                  <Path Style="{StaticResource ChoiceIcon}" Data="M15.8,10.9 A7,7 0 1 1 7.1,2.2 A5.6,5.6 0 0 0 15.8,10.9 Z" />
                 </RadioButton>
               </StackPanel>
             </Border>
