@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:DocSach.App"
+        xmlns:decorations="clr-namespace:DocSach.App.Decorations"
         Style="{StaticResource {x:Type Window}}"
         Title="Đọc Sách" Icon="/app.ico" Width="1120" Height="760" MinWidth="800" MinHeight="420"
         WindowStartupLocation="CenterScreen">
@@ -80,7 +81,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ListBoxItem">
-            <Border x:Name="Frame" CornerRadius="8" Padding="12" Margin="4" Background="Transparent">
+            <Border x:Name="Frame" CornerRadius="8" Padding="12" Margin="4" Background="{DynamicResource CardBrush}">
               <ContentPresenter />
             </Border>
             <ControlTemplate.Triggers>
@@ -139,6 +140,12 @@
                 </RadioButton>
               </StackPanel>
             </Border>
+            <Button x:Name="InfoButton" Width="34" Padding="0" Margin="8,0,0,0" ToolTip="Thông tin ứng dụng"
+                    AutomationProperties.Name="Thông tin ứng dụng" Click="OnInfoClick">
+              <Path Width="18" Height="18" Stroke="{DynamicResource TextBrush}" StrokeThickness="1.6"
+                    StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                    Data="M9,1.4 A7.6,7.6 0 1 1 9,16.6 A7.6,7.6 0 1 1 9,1.4 M9,8.2 V12.8 M9,5.2 V5.3" />
+            </Button>
           </StackPanel>
         </Grid>
       </Border>
@@ -154,6 +161,7 @@
       </Border>
 
       <Grid>
+        <decorations:SeasonalBackdrop x:Name="Backdrop" />
         <ListBox x:Name="BookList" ItemTemplate="{StaticResource BookTemplate}" ItemContainerStyle="{StaticResource BookContainer}"
                  Background="Transparent" BorderThickness="0" Padding="12" Foreground="{DynamicResource TextBrush}"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False"

@@ -1,0 +1,22 @@
+<Window x:Class="DocSach.App.TokenDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource {x:Type Window}}"
+        Title="Token GitHub" Width="480" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="22,18">
+    <TextBlock x:Name="ReasonText" TextWrapping="Wrap" LineHeight="21" />
+    <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,10,0,14" FontSize="13" Foreground="{DynamicResource MutedBrush}"
+               Text="Tạo token loại fine-grained, chỉ chọn kho của ứng dụng, với quyền Contents: Read-only. Token được mã hóa và chỉ lưu trên máy này." />
+    <Label Content="_Token" Target="{Binding ElementName=TokenBox}" Padding="0,0,0,5" Foreground="{DynamicResource TextBrush}" />
+    <PasswordBox x:Name="TokenBox" FontFamily="Segoe UI" Height="34" Padding="8,0" VerticalContentAlignment="Center" PasswordChanged="OnTokenChanged"
+                 Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource TextBrush}"
+                 CaretBrush="{DynamicResource TextBrush}" BorderBrush="{DynamicResource LineBrush}" />
+    <DockPanel Margin="0,20,0,0" LastChildFill="False">
+      <Button Content="Mở trang tạo token" ToolTip="Mở GitHub trong trình duyệt" Click="OnOpenGitHub" />
+      <Button x:Name="ContinueButton" DockPanel.Dock="Right" Content="Tiếp tục" IsDefault="True" IsEnabled="False" MinWidth="84"
+              Margin="8,0,0,0" Style="{StaticResource PrimaryButton}" Click="OnContinue" />
+      <Button DockPanel.Dock="Right" Content="Hủy" IsCancel="True" MinWidth="84" />
+    </DockPanel>
+  </StackPanel>
+</Window>

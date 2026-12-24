@@ -17,7 +17,7 @@ public static class ErrorText
     /// <summary>Turns any exception into a clear Vietnamese sentence.</summary>
     public static string Describe(Exception error) => error switch
     {
-        UserFacingException => error.Message,
+        UserFacingException or UpdateAccessException => error.Message,
         UnauthorizedAccessException => "Không có quyền đọc hoặc ghi tệp.",
         FileNotFoundException or DirectoryNotFoundException => "Không tìm thấy tệp.",
         IOException io when IsDiskFull(io) => "Ổ đĩa đã đầy.",

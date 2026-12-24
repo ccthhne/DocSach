@@ -1,7 +1,6 @@
 bin/
 obj/
 publish/
-data/
 .vs/
 *.user
-TestResults/
+/data/

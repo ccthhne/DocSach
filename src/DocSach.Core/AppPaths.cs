@@ -14,6 +14,7 @@ public sealed class AppPaths
     public string DatabaseFile => Path.Combine(DataFolder, "library.db");
     public string BooksFolder => Path.Combine(DataFolder, "books");
     public string WebViewFolder => Path.Combine(DataFolder, "webview2");
+    public string UpdateFolder => Path.Combine(DataFolder, "update");
     public string ErrorLogFile => Path.Combine(DataFolder, "error.log");
 
     public string BookFolder(Book book) => Path.Combine(BooksFolder, SafeName(book.Folder));

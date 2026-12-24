@@ -1,0 +1,49 @@
+# Builds the portable app and publishes it as a GitHub release. The app looks for updates there.
+# Start it from the Actions tab with a version such as 1.2.0, or push a tag such as v1.2.0.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Số phiên bản, ví dụ 1.2.0"
+        required: true
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      VERSION_INPUT: ${{ inputs.version || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check the version number
+        run: |
+          $version = $env:VERSION_INPUT.Trim().TrimStart('v')
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Version must look like 1.2.0, not '$version'." }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      - name: Test
+        run: dotnet test -c Release
+
+      - name: Build
+        run: |
+          dotnet publish src/DocSach.App -c Release -o publish/DocSach "-p:Version=$env:VERSION" "-p:UpdateRepository=$env:GITHUB_REPOSITORY"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Remove-Item publish/DocSach/*.pdb
+          Copy-Item README.md publish/DocSach/HUONG-DAN.md
+          # The app expects this file name, with the folder DocSach inside.
+          Compress-Archive publish/DocSach DocSach-portable.zip
+
+      - name: Publish
+        run: gh release create "v$env:VERSION" DocSach-portable.zip --title "Đọc Sách $env:VERSION" --generate-notes --target $env:GITHUB_SHA

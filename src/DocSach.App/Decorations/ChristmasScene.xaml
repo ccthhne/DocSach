@@ -1,0 +1,118 @@
+<UserControl x:Class="DocSach.App.Decorations.ChristmasScene"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsHitTestVisible="False" Focusable="False">
+  <Grid>
+    <Grid x:Name="Still">
+      <Path Height="118" VerticalAlignment="Bottom" Stretch="Fill" Fill="{DynamicResource HillFarBrush}"
+            Data="M0,60 C120,10 230,12 350,48 C470,84 560,20 700,16 C830,12 900,58 1000,40 V120 H0 Z" />
+      <Canvas Width="300" Height="100" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="130,0,0,44">
+        <Path Canvas.Left="0" Canvas.Top="30" Fill="{DynamicResource PineFarBrush}" Data="M24,0 L36,30 L31,30 L43,60 L37,60 L48,90 H27 V100 H21 V90 H0 L11,60 L5,60 L17,30 L12,30 Z">
+          <Path.RenderTransform><ScaleTransform ScaleX="0.7" ScaleY="0.7" /></Path.RenderTransform>
+        </Path>
+        <Path Canvas.Left="40" Canvas.Top="5" Fill="{DynamicResource PineFarBrush}" Data="M24,0 L36,30 L31,30 L43,60 L37,60 L48,90 H27 V100 H21 V90 H0 L11,60 L5,60 L17,30 L12,30 Z">
+          <Path.RenderTransform><ScaleTransform ScaleX="0.95" ScaleY="0.95" /></Path.RenderTransform>
+        </Path>
+        <Path Canvas.Left="92" Canvas.Top="40" Fill="{DynamicResource PineFarBrush}" Data="M24,0 L36,30 L31,30 L43,60 L37,60 L48,90 H27 V100 H21 V90 H0 L11,60 L5,60 L17,30 L12,30 Z">
+          <Path.RenderTransform><ScaleTransform ScaleX="0.6" ScaleY="0.6" /></Path.RenderTransform>
+        </Path>
+        <Path Canvas.Left="240" Canvas.Top="25" Fill="{DynamicResource PineFarBrush}" Data="M24,0 L36,30 L31,30 L43,60 L37,60 L48,90 H27 V100 H21 V90 H0 L11,60 L5,60 L17,30 L12,30 Z">
+          <Path.RenderTransform><ScaleTransform ScaleX="0.75" ScaleY="0.75" /></Path.RenderTransform>
+        </Path>
+      </Canvas>
+      <Canvas Width="220" Height="100" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,210,50">
+        <Path Canvas.Left="20" Canvas.Top="40" Fill="{DynamicResource PineFarBrush}" Data="M24,0 L36,30 L31,30 L43,60 L37,60 L48,90 H27 V100 H21 V90 H0 L11,60 L5,60 L17,30 L12,30 Z">
+          <Path.RenderTransform><ScaleTransform ScaleX="0.6" ScaleY="0.6" /></Path.RenderTransform>
+        </Path>
+        <Path Canvas.Left="60" Canvas.Top="15" Fill="{DynamicResource PineFarBrush}" Data="M24,0 L36,30 L31,30 L43,60 L37,60 L48,90 H27 V100 H21 V90 H0 L11,60 L5,60 L17,30 L12,30 Z">
+          <Path.RenderTransform><ScaleTransform ScaleX="0.85" ScaleY="0.85" /></Path.RenderTransform>
+        </Path>
+        <Path Canvas.Left="130" Canvas.Top="30" Fill="{DynamicResource PineFarBrush}" Data="M24,0 L36,30 L31,30 L43,60 L37,60 L48,90 H27 V100 H21 V90 H0 L11,60 L5,60 L17,30 L12,30 Z">
+          <Path.RenderTransform><ScaleTransform ScaleX="0.7" ScaleY="0.7" /></Path.RenderTransform>
+        </Path>
+      </Canvas>
+      <Path Height="66" VerticalAlignment="Bottom" Stretch="Fill" Fill="{DynamicResource HillNearBrush}"
+            Data="M0,14 C150,-8 280,34 450,34 C620,34 760,2 1000,10 V66 H0 Z" />
+      <Canvas Width="70" Height="110" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="52,0,0,30">
+        <Ellipse Canvas.Left="6" Canvas.Top="58" Width="58" Height="50" Fill="#FFFFFF" Stroke="#C4D5E2" StrokeThickness="1.2" />
+        <Ellipse Canvas.Left="15" Canvas.Top="24" Width="40" Height="40" Fill="#FFFFFF" Stroke="#C4D5E2" StrokeThickness="1.2" />
+        <Path Stroke="#7A5236" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M10,76 L-6,60 M-1,65 L-8,67 M60,76 L77,62 M71,67 L79,69" />
+        <Path Fill="#C8434A" Data="M17,54 C28,64 42,64 53,54 L54,61 C42,71 28,71 16,61 Z M42,63 L52,60 L56,82 L46,84 Z" />
+        <Ellipse Canvas.Left="25.8" Canvas.Top="38.8" Width="4.4" Height="4.4" Fill="#2E3A44" />
+        <Ellipse Canvas.Left="39.8" Canvas.Top="38.8" Width="4.4" Height="4.4" Fill="#2E3A44" />
+        <Path Fill="#E98A3C" Data="M35,45 L50,49 L35,50 Z" />
+        <Ellipse Canvas.Left="30.8" Canvas.Top="75.8" Width="4.4" Height="4.4" Fill="#2E3A44" />
+        <Ellipse Canvas.Left="30.8" Canvas.Top="87.8" Width="4.4" Height="4.4" Fill="#2E3A44" />
+        <Path Fill="#2E3A44" Data="M18,24 H52 V29 H18 Z M24,4 H46 V25 H24 Z" />
+        <Path Fill="#C8434A" Data="M24,18 H46 V24 H24 Z" />
+      </Canvas>
+      <Canvas Width="130" Height="178" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,64,22">
+        <Path Fill="#7A5236" Data="M57,150 H73 V176 H57 Z" />
+        <Path Fill="#2F6F52" Data="M65,20 C70,42 82,54 96,62 C90,64 86,64 81,63 C86,84 96,96 110,104 C103,107 97,107 91,105 C97,128 108,142 124,150 C90,160 40,160 6,150 C22,142 33,128 39,105 C33,107 27,107 20,104 C34,96 44,84 49,63 C44,64 40,64 34,62 C48,54 60,42 65,20 Z" />
+        <Path Fill="#285F47" Data="M65,20 C70,42 82,54 96,62 C90,64 86,64 81,63 C86,84 96,96 110,104 C103,107 97,107 91,105 C97,128 108,142 124,150 C105,156 85,157 65,157 Z" />
+        <Path Fill="#F4F8FB" Data="M65,20 C69,37 76,47 85,55 C78,53 74,57 69,52 C64,58 59,51 54,55 C50,56 48,55 45,55 C54,47 61,37 65,20 Z" />
+        <Path Stroke="#E8C468" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M49,72 C60,82 76,80 84,72 M40,114 C56,126 80,124 94,112 M22,146 C48,152 86,152 110,146" />
+        <Ellipse Canvas.Left="52" Canvas.Top="75" Width="8" Height="8" Fill="#E0565B" />
+        <Ellipse Canvas.Left="43.5" Canvas.Top="114.5" Width="9" Height="9" Fill="#F0C04C" />
+        <Ellipse Canvas.Left="85.5" Canvas.Top="111.5" Width="9" Height="9" Fill="#E0565B" />
+        <Ellipse Canvas.Left="61" Canvas.Top="145" Width="10" Height="10" Fill="#5BA3D0" />
+        <Ellipse Canvas.Left="62" Canvas.Top="96" Width="8" Height="8" Fill="#F0C04C" />
+        <Ellipse Canvas.Left="73" Canvas.Top="74" Width="8" Height="8" Fill="#F0C04C" />
+        <Ellipse Canvas.Left="64.5" Canvas.Top="117.5" Width="9" Height="9" Fill="#5BA3D0" />
+        <Ellipse Canvas.Left="29" Canvas.Top="143" Width="10" Height="10" Fill="#E0565B" />
+        <Ellipse Canvas.Left="93" Canvas.Top="143" Width="10" Height="10" Fill="#F0C04C" />
+        <Ellipse Canvas.Left="52" Canvas.Top="132" Width="8" Height="8" Fill="#E0565B" />
+        <Ellipse Canvas.Left="78" Canvas.Top="132" Width="8" Height="8" Fill="#F4F8FB" />
+        <Path Fill="#F6C945" Data="M65,2 L69.4,13 L81,13.8 L72,21.2 L75,32.6 L65,26.2 L55,32.6 L58,21.2 L49,13.8 L60.6,13 Z" />
+      </Canvas>
+      <Canvas Width="84" Height="52" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,164,16">
+        <Rectangle Canvas.Left="4" Canvas.Top="18" Width="40" Height="32" RadiusX="2" RadiusY="2" Fill="#C8434A" />
+        <Rectangle Canvas.Left="21" Canvas.Top="18" Width="6" Height="32" Fill="#F6E3B4" />
+        <Rectangle Canvas.Left="2" Canvas.Top="18" Width="44" Height="8" RadiusX="2" RadiusY="2" Fill="#C8434A" />
+        <Path Stroke="#F6E3B4" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M24,18 C10,4 8,19 24,18 C38,4 40,19 24,18" />
+        <Rectangle Canvas.Left="50" Canvas.Top="28" Width="30" Height="22" RadiusX="2" RadiusY="2" Fill="#3F7FA8" />
+        <Rectangle Canvas.Left="62" Canvas.Top="28" Width="6" Height="22" Fill="#F4F8FB" />
+        <Rectangle Canvas.Left="48" Canvas.Top="28" Width="34" Height="8" RadiusX="2" RadiusY="2" Fill="#3F7FA8" />
+        <Path Stroke="#F4F8FB" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M65,28 C51,14 49,29 65,28 C79,14 81,29 65,28" />
+      </Canvas>
+      <TextBlock Text="Giáng sinh an lành" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,10"
+                 FontFamily="Georgia" FontStyle="Italic" FontSize="19" Foreground="{DynamicResource GreetingBrush}" />
+      <Rectangle Height="30" VerticalAlignment="Top">
+        <Rectangle.Fill>
+          <DrawingBrush TileMode="Tile" Viewport="0,0,160,30" ViewportUnits="Absolute" Viewbox="0,0,160,30" ViewboxUnits="Absolute">
+            <DrawingBrush.Drawing>
+              <GeometryDrawing Geometry="M0,0 C40,22 120,22 160,0">
+                <GeometryDrawing.Pen><Pen Brush="#5F8573" Thickness="1.6" /></GeometryDrawing.Pen>
+              </GeometryDrawing>
+            </DrawingBrush.Drawing>
+          </DrawingBrush>
+        </Rectangle.Fill>
+      </Rectangle>
+    </Grid>
+    <Rectangle x:Name="LightsA" Height="30" VerticalAlignment="Top">
+      <Rectangle.Fill>
+        <DrawingBrush TileMode="Tile" Viewport="0,0,160,30" ViewportUnits="Absolute" Viewbox="0,0,160,30" ViewboxUnits="Absolute">
+          <DrawingBrush.Drawing>
+            <DrawingGroup>
+              <GeometryDrawing Brush="#E0565B"><GeometryDrawing.Geometry><EllipseGeometry Center="16.0,12.0" RadiusX="3.6" RadiusY="5" /></GeometryDrawing.Geometry></GeometryDrawing>
+              <GeometryDrawing Brush="#F0C04C"><GeometryDrawing.Geometry><EllipseGeometry Center="80.0,21.5" RadiusX="3.6" RadiusY="5" /></GeometryDrawing.Geometry></GeometryDrawing>
+              <GeometryDrawing Brush="#5BA3D0"><GeometryDrawing.Geometry><EllipseGeometry Center="144.0,12.0" RadiusX="3.6" RadiusY="5" /></GeometryDrawing.Geometry></GeometryDrawing>
+            </DrawingGroup>
+          </DrawingBrush.Drawing>
+        </DrawingBrush>
+      </Rectangle.Fill>
+    </Rectangle>
+    <Rectangle x:Name="LightsB" Height="30" VerticalAlignment="Top">
+      <Rectangle.Fill>
+        <DrawingBrush TileMode="Tile" Viewport="0,0,160,30" ViewportUnits="Absolute" Viewbox="0,0,160,30" ViewboxUnits="Absolute">
+          <DrawingBrush.Drawing>
+            <DrawingGroup>
+              <GeometryDrawing Brush="#58A67C"><GeometryDrawing.Geometry><EllipseGeometry Center="46.3,19.1" RadiusX="3.6" RadiusY="5" /></GeometryDrawing.Geometry></GeometryDrawing>
+              <GeometryDrawing Brush="#E98A3C"><GeometryDrawing.Geometry><EllipseGeometry Center="113.7,19.1" RadiusX="3.6" RadiusY="5" /></GeometryDrawing.Geometry></GeometryDrawing>
+            </DrawingGroup>
+          </DrawingBrush.Drawing>
+        </DrawingBrush>
+      </Rectangle.Fill>
+    </Rectangle>
+  </Grid>
+</UserControl>

@@ -2,6 +2,8 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Net.Http;
+using System.Reflection;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -16,6 +18,8 @@ namespace DocSach.App;
 /// <summary>Shows the library, and swaps it for the reader while a book is open.</summary>
 public partial class MainWindow : Window
 {
+    internal const string DecorationKey = "decoration";
+
     private const string SortKey = "sort";
     private const string SortByAuthorValue = "author";
 
@@ -47,6 +51,7 @@ public partial class MainWindow : Window
 
         SortByAuthor.IsChecked = database.GetSetting(SortKey) == SortByAuthorValue;
         ShowTheme();
+        ShowDecorations();
         _library.PrepareBookFolders();
         ReloadBooks();
         SourceInitialized += (_, _) => Theme.ApplyTitleBar(this);
@@ -221,7 +226,44 @@ public partial class MainWindow : Window
     {
         string theme = DarkTheme.IsChecked == true ? Theme.Dark : Theme.Light;
         Theme.Apply(theme);
+        ShowDecorations();
         Try(() => _database.SetSetting(ReaderSession.ThemeKey, theme));
+    }
+
+    private void OnInfoClick(object sender, RoutedEventArgs e)
+    {
+        if (_busy)
+        {
+            return;
+        }
+
+        string repository = Assembly.GetExecutingAssembly().GetCustomAttributes<AssemblyMetadataAttribute>()
+            .FirstOrDefault(item => item.Key == "UpdateRepository")?.Value ?? "";
+        using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+        UpdateService? updates = repository.Length == 0
+            ? null
+            : new UpdateService(http, repository, AppContext.BaseDirectory, _paths);
+        var dialog = new AboutDialog(this, updates, new TokenStore(_database), _database.GetSetting(DecorationKey) ?? "auto", Decorate);
+        dialog.ShowDialog();
+        if (dialog.RestartNeeded)
+        {
+            App.Restart();
+        }
+    }
+
+    private void Decorate(string choice)
+    {
+        Season season = SeasonCalendar.Choose(choice, DateOnly.FromDateTime(DateTime.Now));
+        Theme.Apply(Theme.Current, season);
+        ShowDecorations();
+        Try(() => _database.SetSetting(DecorationKey, choice));
+    }
+
+    private void ShowDecorations()
+    {
+        Backdrop.Show(Theme.Season);
+        // Leaves room for the garland above the first row, and for the scenery below the last one.
+        BookList.Padding = Theme.Season == Season.None ? new Thickness(12) : new Thickness(12, 28, 12, 130);
     }
 
     private void ShowTheme()
@@ -270,6 +312,7 @@ public partial class MainWindow : Window
             {
                 Theme.Apply(theme);
                 ShowTheme();
+                ShowDecorations();
             };
             _session.LinkRequested += (_, link) => Process.Start(new ProcessStartInfo(link.AbsoluteUri) { UseShellExecute = true })?.Dispose();
             reader.CoreWebView2.Navigate(ReaderContent.Origin + "/reader.html");

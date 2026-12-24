@@ -9,4 +9,6 @@
   <SolidColorBrush x:Key="AccentBrush" Color="#E3A27A" />
   <SolidColorBrush x:Key="OnAccentBrush" Color="#24160D" />
   <SolidColorBrush x:Key="DangerBrush" Color="#F2A49E" />
+  <!-- Behind each book. The seasonal themes fill it so that titles stay readable over the scenery. -->
+  <SolidColorBrush x:Key="CardBrush" Color="Transparent" />
 </ResourceDictionary>

@@ -1,0 +1,36 @@
+<Window x:Class="DocSach.App.AboutDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource {x:Type Window}}"
+        Title="Thông tin ứng dụng" Width="460" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24,22,24,20">
+    <DockPanel>
+      <Image x:Name="AppIcon" DockPanel.Dock="Left" Width="64" Height="64" Margin="0,0,18,0" RenderOptions.BitmapScalingMode="HighQuality" />
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="Đọc Sách" FontSize="22" FontWeight="SemiBold" />
+        <DockPanel Margin="0,4,0,0">
+          <Button x:Name="UpdateButton" DockPanel.Dock="Right" Content="Kiểm tra phiên bản" Click="OnCheckForUpdate" />
+          <TextBlock x:Name="VersionText" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" />
+        </DockPanel>
+      </StackPanel>
+    </DockPanel>
+    <StackPanel x:Name="UpdateStatus" Margin="0,16,0,0" Visibility="Collapsed">
+      <TextBlock x:Name="UpdateText" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+      <ProgressBar x:Name="UpdateProgress" Height="4" Maximum="1" Margin="0,8,0,0" BorderThickness="0"
+                   Background="{DynamicResource LineBrush}" Foreground="{DynamicResource AccentBrush}" />
+    </StackPanel>
+    <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,20,0,16" />
+    <TextBlock Text="Trang trí thư viện" Margin="0,0,0,8" />
+    <Border Style="{StaticResource ChoiceGroup}" HorizontalAlignment="Left">
+      <StackPanel x:Name="DecorationChoices" Orientation="Horizontal">
+        <RadioButton GroupName="Decoration" Content="Theo mùa" Tag="auto" ToolTip="Giáng sinh trong tháng 12, Tết từ 23 tháng Chạp đến mùng 10 tháng Giêng"
+                     Checked="OnDecorationChecked" />
+        <RadioButton GroupName="Decoration" Content="Giáng sinh" Tag="christmas" Checked="OnDecorationChecked" />
+        <RadioButton GroupName="Decoration" Content="Tết" Tag="tet" Checked="OnDecorationChecked" />
+        <RadioButton GroupName="Decoration" Content="Tắt" Tag="off" Checked="OnDecorationChecked" />
+      </StackPanel>
+    </Border>
+    <Button Content="Đóng" IsCancel="True" MinWidth="84" HorizontalAlignment="Right" Margin="0,22,0,0" />
+  </StackPanel>
+</Window>
